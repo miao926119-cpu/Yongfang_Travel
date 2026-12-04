@@ -35,6 +35,8 @@ if True:
         print("--------------------")
 
         telegram_url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
+        me_url = f"https://api.telegram.org/bot{TOKEN}/getMe"
+        me_response = requests.get(me_url, timeout=20)
 
         telegram_data = {
             "chat_id": CHAT_ID,
