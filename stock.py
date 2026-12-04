@@ -5,7 +5,7 @@ TOKEN = "9288315567:AAEOMH_DjOitxIClc3zMDhi5g2jgA3vK42Y"
 CHAT_ID 
 
 
-url = "https://query1.finance.yahoo.com/v8/finance/chart/2340.TW"
+url = "https://query1.finance.yahoo.com/v8/finance/chart/3704.TW"
 
 params = {
     "range": "1d",
@@ -16,7 +16,7 @@ headers = {
     "User-Agent": "Mozilla/5.0"
 }
 
-while True:
+if True:
     try:
         response = requests.get(
             url,
