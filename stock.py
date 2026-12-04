@@ -1,8 +1,8 @@
 ﻿import requests
 import time
-CHAT_ID = "9199037076"
-TOKEN = "9288315567:AAEOMH_DjOitxIClc3zMDhi5g2jgA3vK42Y"
-CHAT_ID 
+import os
+TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
 
 url = "https://query1.finance.yahoo.com/v8/finance/chart/3704.TW"
