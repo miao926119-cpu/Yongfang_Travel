@@ -46,7 +46,7 @@ if True:
             data=telegram_data,
             timeout=20
         )
-
+        print("Telegram回應內容：", telegram_response.text)
         telegram_response.raise_for_status()
         print("Telegram訊息傳送成功！")
 
