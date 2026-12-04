@@ -38,7 +38,7 @@ while True:
 
         telegram_data = {
             "chat_id": CHAT_ID,
-            "text": f"合勤控(2340)目前股價：{price}"
+            "text": f"合勤控(3704)目前股價：{price}"
         }
 
         telegram_response = requests.post(
@@ -53,4 +53,4 @@ while True:
     except Exception as e:
         print("查詢或傳送錯誤:", e)
 
-    time.sleep(300)
+    
