@@ -37,7 +37,9 @@ if True:
         telegram_url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
         me_url = f"https://api.telegram.org/bot{TOKEN}/getMe"
         me_response = requests.get(me_url, timeout=20)
-
+        updates_url = f"https://api.telegram.org/bot{TOKEN}/getUpdates"
+        updates_response = requests.get(updates_url, timeout=20)
+        print("Telegram收到的Chat ID：", [u["message"]["chat"]["id"] for u in updates_response.json().get("result", []) if "message" in u])
         telegram_data = {
             "chat_id": CHAT_ID,
             "text": f"合勤控(3704)目前股價：{price}"
