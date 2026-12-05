@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旅遊行程｜永芳旅行社 YongFang Travel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Microsoft JhengHei",Arial,sans-serif;color:#263b43;background:#f7faf9}
+header{background:#fff;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:bold;color:#168c91}
+.logo small{display:block;font-size:12px;letter-spacing:2px}
+nav a{color:#34545a;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{background:linear-gradient(120deg,#087f83,#43b9ad);color:white;text-align:center;padding:75px 20px}
+.hero h1{font-size:36px;margin:0 0 15px}
+.hero p{font-size:17px;line-height:1.8}
+.hero a,.contact a{display:inline-block;background:#f6c65b;color:#263b43;padding:13px 28px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:15px}
+.container{max-width:1100px;margin:45px auto;padding:0 20px}
+h2{text-align:center;color:#167f83;font-size:27px}
+.subtitle{text-align:center;color:#718487;margin-bottom:28px}
+.filters{text-align:center;margin:25px 0}
+.filters button{border:1px solid #168c91;background:white;color:#168c91;padding:10px 17px;margin:5px;border-radius:20px;cursor:pointer}
+.filters button.active,.filters button:hover{background:#168c91;color:white}
+.search{display:block;width:100%;max-width:450px;margin:20px auto;padding:13px;border:1px solid #cbd9d7;border-radius:8px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 3px 15px #00000012}
+.card .photo{height:155px;background:linear-gradient(135deg,#c4e7df,#e9d8b2);display:flex;align-items:center;justify-content:center;font-size:48px}
+.card .info{padding:20px}
+.tag{display:inline-block;background:#e5f5f1;color:#168c91;padding:5px 10px;border-radius:15px;font-size:12px}
+.card h3{font-size:19px;line-height:1.5}
+.detail{color:#637477;font-size:14px;line-height:2}
+.price{color:#d27b35;font-size:21px;font-weight:bold}
+.card a{display:block;text-align:center;background:#168c91;color:white;text-decoration:none;padding:11px;border-radius:7px;margin-top:15px}
+.notice{background:#eaf5f2;padding:25px;border-radius:12px;line-height:2;text-align:center}
+.contact{background:#176e72;color:white;text-align:center;padding:45px 20px}
+.contact h2{color:white}
+footer{text-align:center;padding:22px;background:#163f43;color:#dcebea;font-size:13px}
+@media(max-width:600px){.hero h1{font-size:27px}nav{width:100%}nav a{margin:0 6px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">永芳旅行社有限公司
+<small>YONGFANG TRAVEL</small></div>
+<nav>
+<a href="index.html">首頁</a>
+<a href="tours.html">旅遊行程</a>
+<a href="about.html">關於永芳</a>
+<a href="contact.html">聯絡我們</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>探索世界，讓旅行更美好</h1>
+<p>永芳旅行社｜精選行程・安心旅遊・用心服務<br>
+陪伴您走遍世界每個美麗角落</p>
+<a href="#tours">探索精選行程</a>
+</section>
+
+<main class="container" id="tours">
+<h2>精選旅遊行程</h2>
+<p class="subtitle">找到您心中最期待的下一趟旅行</p>
+
+<input class="search" id="search" placeholder="搜尋目的地或行程名稱..." oninput="filterTours()">
+
+<div class="filters">
+<button class="active" onclick="choose('全部',this)">全部行程</button>
+<button onclick="choose('日本',this)">日本</button>
+<button onclick="choose('韓國',this)">韓國</button>
+<button onclick="choose('中國',this)">中國</button>
+<button onclick="choose('東南亞',this)">東南亞</button>
+<button onclick="choose('歐美',this)">歐美</button>
+</div>
+
+<div class="grid" id="tourList">
+
+<div class="card" data-category="中國">
+<div class="photo">🏞️</div>
+<div class="info">
+<span class="tag">中國旅遊</span>
+<h3>甘肅河西四郡・青海大環線・絲路10日</h3>
+<div class="detail">📅 出發日期：請洽詢<br>📍 甘肅・青海・絲路<br>✈ 精選中國深度之旅</div>
+<p class="price">團費請洽詢</p>
+<a href="contact.html">詢問行程及報名</a>
+</div></div>
+
+<div class="card" data-category="中國">
+<div class="photo">🏯</div>
+<div class="info">
+<span class="tag">中國旅遊</span>
+<h3>中緬邊境・西雙版納・傣族風情9天</h3>
+<div class="detail">📅 出發日期：請洽詢<br>📍 西雙版納<br>🌿 體驗傣族特色文化</div>
+<p class="price">團費請洽詢</p>
+<a href="contact.html">詢問行程及報名</a>
+</div></div>
+
+<div class="card" data-category="中國">
+<div class="photo">🌸</div>
+<div class="info">
+<span class="tag">中國旅遊</span>
+<h3>豫見中原・延安歷史・盛唐西安12日</h3>
+<div class="detail">📅 出發日期：請洽詢<br>📍 河南・延安・西安<br>🏯 歷史文化深度之旅</div>
+<p class="price">團費請洽詢</p>
+<a href="contact.html">詢問行程及報名</a>
+</div></div>
+
+<div class="card" data-category="日本">
+<div class="photo">🗻</div>
+<div class="info">
+<span class="tag">日本旅遊</span>
+<h3>日本精選深度之旅</h3>
+<div class="detail">📅 多種出發日期<br>📍 日本各地精選景點<br>🌸 四季風景與文化體驗</div>
+<p class="price">團費請洽詢</p>
+<a href="contact.html">詢問行程及報名</a>
+</div></div>
+
+<div class="card" data-category="韓國">
+<div class="photo">🌷</div>
+<div class="info">
+<span class="tag">韓國旅遊</span>
+<h3>韓國釜山・慶州精選之旅</h3>
+<div class="detail">📅 多種出發日期<br>📍 釜山・慶州<br>🍜 美食與文化體驗</div>
+<p class="price">團費請洽詢</p>
+<a href="contact.html">詢問行程及報名</a>
+</div></div>
+
+<div class="card" data-category="東南亞">
+<div class="photo">🏝️</div>
+<div class="info">
+<span class="tag">東南亞旅遊</span>
+<h3>馬爾地夫・熱帶島嶼度假</h3>
+<div class="detail">📅 多種出發日期<br>📍 馬爾地夫<br>🌊 海島度假與悠閒時光</div>
+<p class="price">團費請洽詢</p>
+<a href="contact.html">詢問行程及報名</a>
+</div></div>
+
+<div class="card" data-category="東南亞">
+<div class="photo">🌴</div>
+<div class="info">
+<span class="tag">東南亞旅遊</span>
+<h3>泰國清邁雙城之旅</h3>
+<div class="detail">📅 多種出發日期<br>📍 清邁<br>🍃 寺廟、美食與特色市集</div>
+<p class="price">團費請洽詢</p>
+<a href="contact.html">詢問行程及報名</a>
+</div></div>
+
+<div class="card" data-category="歐美">
+<div class="photo">🌍</div>
+<div class="info">
+<span class="tag">歐美旅遊</span>
+<h3>歐洲・美加精選行程</h3>
+<div class="detail">📅 多種出發日期<br>📍 歐洲・美國・加拿大<br>✈ 精選深度旅遊</div>
+<p class="price">團費請洽詢</p>
+<a href="contact.html">詢問行程及報名</a>
+</div></div>
+
+</div>
+</main>
+
+<section class="container">
+<div class="notice">
+<h2>永芳旅行社，用心陪伴每一趟旅程</h2>
+專業規劃・品質住宿・安心服務<br>
+歡迎洽詢最新出團日期及優惠團費。
+</div>
+</section>
+
+<section class="contact">
+<h2>準備好出發了嗎？</h2>
+<p>歡迎聯絡永芳旅行社，讓我們為您安排精彩旅程。</p>
+<a href="contact.html">立即聯絡我們</a>
+</section>
+
+<footer>
+永芳旅行社有限公司｜YongFang Travel<br>
+版權所有 Copyright © 2026
+</footer>
+
+<script>
+let selected='全部';
+function choose(category,button){
+selected=category;
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+filterTours();
+}
+function filterTours(){
+let keyword=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+let category=card.dataset.category;
+let content=card.innerText.toLowerCase();
+card.style.display=(selected==='全部'||category===selected)&&content.includes(keyword)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
