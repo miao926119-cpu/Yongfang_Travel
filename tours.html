@@ -194,6 +194,100 @@ let content=card.innerText.toLowerCase();
 card.style.display=(selected==='全部'||category===selected)&&content.includes(keyword)?'block':'none';
 });
 }
+ 
+// Google 試算表自動讀取行程
+async function loadToursFromSheet() {
+  const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSL1Mw6M6G9am25vq74pecOWgxZ6ue0nERR2YakIq5mZBsH7eBDVd9p2GhJlU5buA/pub?gid=658966921&single=true&output=csv";
+
+  try {
+    const response = await fetch(sheetURL);
+    if (!response.ok) throw new Error("讀取失敗");
+
+    const csv = await response.text();
+
+    function parseCSV(text) {
+      return text.trim().split(/\r?\n/).map(line => {
+        const result = [];
+        let value = "";
+        let quoted = false;
+
+        for (let i = 0; i < line.length; i++) {
+          const c = line[i];
+          if (c === '"') {
+            if (quoted && line[i + 1] === '"') {
+              value += '"';
+              i++;
+            } else {
+              quoted = !quoted;
+            }
+          } else if (c === "," && !quoted) {
+            result.push(value);
+            value = "";
+          } else {
+            value += c;
+          }
+        }
+        result.push(value);
+        return result;
+      });
+    }
+
+    const rows = parseCSV(csv);
+    const list = document.getElementById("tourList");
+    list.innerHTML = "";
+
+    rows.slice(1).forEach(row => {
+      if (!row[1]) return;
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.dataset.category = row[2];
+
+      const photo = document.createElement("div");
+      photo.className = "photo";
+      photo.textContent = "✈️";
+
+      const info = document.createElement("div");
+      info.className = "info";
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = row[2];
+
+      const title = document.createElement("h3");
+      title.textContent = row[1];
+
+      const detail = document.createElement("div");
+      detail.className = "detail";
+      detail.textContent =
+        "出發：" + row[3] + "　回程：" + row[4] +
+        "　天數：" + row[5];
+
+      const price = document.createElement("p");
+      price.className = "price";
+      price.textContent = "團費 NT$ " + row[6];
+
+      const link = document.createElement("a");
+      link.href = "contact.html";
+      link.textContent = "詢問行程及報名";
+
+      info.append(tag, title, detail, price, link);
+      card.append(photo, info);
+      list.appendChild(card);
+    });
+
+    filterTours();
+
+  } catch (error) {
+    console.error(error);
+    document.getElementById("tourList").textContent =
+      "行程資料讀取失敗，請稍後再試。";
+  }
+}
+
+loadToursFromSheet();
+
 </script>
 </body>
 </html>
+
